@@ -1,0 +1,13 @@
+✅ CORS Configuration Complete
+
+The following origins are now configured:
+- http://localhost:3000
+- http://localhost:3333
+
+Your Sanity Studio at /studio should now work properly!
+
+To add more origins in the future:
+  npx sanity cors add http://localhost:PORT --credentials
+
+To list all origins:
+  npx sanity cors list

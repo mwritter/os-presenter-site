@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/mwritter/Development/sanity/os-presenter-site/app/studio/%5B%5B...index%5D%5D/layout.tsx"],"sourcesContent":["export const metadata = {\n  title: 'Sanity Studio',\n  description: 'Content management for OS Presenter Site',\n}\n\nexport default function StudioLayout({children}: {children: React.ReactNode}) {\n  return <>{children}</>\n}\n\nexport const dynamic = 'force-static'\n\n"],"names":[],"mappings":";;;;;;;;;;AAAO,MAAM,WAAW;IACtB,OAAO;IACP,aAAa;AACf;AAEe,SAAS,aAAa,EAAC,QAAQ,EAA8B;IAC1E,qBAAO;kBAAG;;AACZ;AAEO,MAAM,UAAU"}}]
+}
