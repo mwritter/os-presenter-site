@@ -94,8 +94,22 @@
 @layer properties {
   @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
     *, :before, :after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
       --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-tracking: initial;
@@ -123,6 +137,8 @@
       --tw-backdrop-opacity: initial;
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+      --tw-ease: initial;
       --tw-animation-delay: 0s;
       --tw-animation-direction: normal;
       --tw-animation-duration: initial;
@@ -146,11 +162,9 @@
 
 @layer theme {
   :root, :host {
+    --color-black: #000;
     --color-white: #fff;
     --spacing: .25rem;
-    --container-xs: 20rem;
-    --container-md: 28rem;
-    --container-lg: 32rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
@@ -180,7 +194,10 @@
     --tracking-tighter: -.05em;
     --tracking-tight: -.025em;
     --leading-relaxed: 1.625;
+    --ease-in: cubic-bezier(.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, .2, 1);
     --blur-2xl: 40px;
+    --perspective-midrange: 800px;
     --aspect-video: 16 / 9;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
@@ -458,12 +475,28 @@
     container: card-header / inline-size;
   }
 
+  .pointer-events-none {
+    pointer-events: none;
+  }
+
+  .absolute {
+    position: absolute;
+  }
+
   .relative {
     position: relative;
   }
 
   .static {
     position: static;
+  }
+
+  .inset-0 {
+    inset: calc(var(--spacing) * 0);
+  }
+
+  .z-10 {
+    z-index: 10;
   }
 
   .col-start-2 {
@@ -607,14 +640,6 @@
     height: calc(var(--spacing) * 10);
   }
 
-  .h-16 {
-    height: calc(var(--spacing) * 16);
-  }
-
-  .w-16 {
-    width: calc(var(--spacing) * 16);
-  }
-
   .w-full {
     width: 100%;
   }
@@ -631,24 +656,34 @@
     max-width: var(--container-4xl);
   }
 
-  .max-w-lg {
-    max-width: var(--container-lg);
-  }
-
-  .max-w-md {
-    max-width: var(--container-md);
-  }
-
   .max-w-none {
     max-width: none;
   }
 
-  .min-w-xs {
-    min-width: var(--container-xs);
-  }
-
   .shrink-0 {
     flex-shrink: 0;
+  }
+
+  .scale-\[1\.1\] {
+    scale: 1.1;
+  }
+
+  .scale-\[1\] {
+    scale: 1;
+  }
+
+  .rotate-x-45 {
+    --tw-rotate-x: rotateX(45deg);
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+
+  .rotate-y-45 {
+    --tw-rotate-y: rotateY(45deg);
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
   }
 
   .auto-rows-min {
@@ -761,6 +796,10 @@
     background-color: var(--background);
   }
 
+  .bg-black {
+    background-color: var(--color-black);
+  }
+
   .bg-card {
     background-color: var(--card);
   }
@@ -793,22 +832,90 @@
     }
   }
 
-  .bg-muted\/50 {
-    background-color: var(--muted);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-muted\/50 {
-      background-color: color-mix(in oklab, var(--muted) 50%, transparent);
-    }
-  }
-
   .bg-primary {
     background-color: var(--primary);
   }
 
   .bg-secondary {
     background-color: var(--secondary);
+  }
+
+  .bg-linear-to-b {
+    --tw-gradient-position: to bottom;
+  }
+
+  @supports (background-image: linear-gradient(in lab, red, red)) {
+    .bg-linear-to-b {
+      --tw-gradient-position: to bottom in oklab;
+    }
+  }
+
+  .bg-linear-to-b {
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+
+  .bg-gradient-to-b {
+    --tw-gradient-position: to bottom in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+
+  .bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.1\)_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(at var(--x) var(--y), #ffffff1a 20%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.3\)_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(at var(--x) var(--y), #ffffff4d 20%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.05\)_0\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(at var(--x) var(--y), #ffffff0d 0%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.05\)_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(at var(--x) var(--y), #ffffff0d 20%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.08\)_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(at var(--x) var(--y), #ffffff14 20%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,1\)_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(at var(--x) var(--y), #fff 20%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(circle_at_var\(--x\)_var\(--y\)\,black_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(circle at var(--x) var(--y), black 20%, transparent 80%);
+  }
+
+  .bg-\[radial-gradient\(circle_at_var\(--x\)_var\(--y\)\,black_20\%\,transparent_90\%\)\] {
+    background-image: radial-gradient(circle at var(--x) var(--y), black 20%, transparent 90%);
+  }
+
+  .bg-\[radial-gradient\(circle_at_var\(--x\)_var\(--y\)\,black_100\%\,transparent_0\%\)\] {
+    background-image: radial-gradient(circle at var(--x) var(--y), black 100%, transparent 0%);
+  }
+
+  .bg-\[radial-gradient\(circle_at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,1\)_20\%\,transparent_80\%\)\] {
+    background-image: radial-gradient(circle at var(--x) var(--y), #fff 20%, transparent 80%);
+  }
+
+  .from-transparent {
+    --tw-gradient-from: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-background\/50 {
+    --tw-gradient-to: var(--background);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .to-background\/50 {
+      --tw-gradient-to: color-mix(in oklab, var(--background) 50%, transparent);
+    }
+  }
+
+  .to-background\/50 {
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
   .object-contain {
@@ -1009,6 +1116,12 @@
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
 
+  .transition-\[radial-gradient\] {
+    transition-property: radial-gradient;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
   .transition-all {
     transition-property: all;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -1021,9 +1134,197 @@
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
 
+  .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  .duration-300 {
+    --tw-duration: .3s;
+    transition-duration: .3s;
+  }
+
+  .duration-500 {
+    --tw-duration: .5s;
+    transition-duration: .5s;
+  }
+
+  .duration-800 {
+    --tw-duration: .8s;
+    transition-duration: .8s;
+  }
+
+  .duration-1000 {
+    --tw-duration: 1s;
+    transition-duration: 1s;
+  }
+
+  .duration-3000 {
+    --tw-duration: 3s;
+    transition-duration: 3s;
+  }
+
+  .ease-in {
+    --tw-ease: var(--ease-in);
+    transition-timing-function: var(--ease-in);
+  }
+
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+
   .outline-none {
     --tw-outline-style: none;
     outline-style: none;
+  }
+
+  .\[perspective\:800px\] {
+    perspective: 800px;
+  }
+
+  .perspective-midrange {
+    perspective: var(--perspective-midrange);
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-black:is(:where(.group):hover *) {
+      background-color: var(--color-black);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-linear-to-b:is(:where(.group):hover *) {
+      --tw-gradient-position: to bottom;
+    }
+
+    @supports (background-image: linear-gradient(in lab, red, red)) {
+      .group-hover\:bg-linear-to-b:is(:where(.group):hover *) {
+        --tw-gradient-position: to bottom in oklab;
+      }
+    }
+
+    .group-hover\:bg-linear-to-b:is(:where(.group):hover *) {
+      background-image: linear-gradient(var(--tw-gradient-stops));
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,black_90\%\,transparent_0\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), black 90%, transparent 0%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,black_100\%\,transparent_0\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), black 100%, transparent 0%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.02\)_10\%\,transparent_60\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #ffffff05 10%, transparent 60%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.3\)_20\%\,transparent_80\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #ffffff4d 20%, transparent 80%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.05\)_10\%\,transparent_60\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #ffffff0d 10%, transparent 60%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.05\)_20\%\,transparent_80\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #ffffff0d 20%, transparent 80%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,0\.08\)_10\%\,transparent_60\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #ffffff14 10%, transparent 60%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,1\)_20\%\,transparent_80\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #fff 20%, transparent 80%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,1\)_90\%\,transparent_0\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #fff 90%, transparent 0%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,1\)_90\%\,transparent_80\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #fff 90%, transparent 80%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(at_var\(--x\)_var\(--y\)\,rgba\(255\,255\,255\,1\)_90\%\,transparent_100\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(at var(--x) var(--y), #fff 90%, transparent 100%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(circle_at_var\(--x\)_var\(--y\)\,black_100\%\,transparent_0\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(circle at var(--x) var(--y), black 100%, transparent 0%);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-\[radial-gradient\(circle_at_var\(--x\)_var\(--y\)\,transparent_0\%\,background_100\%\)\]:is(:where(.group):hover *) {
+      background-image: radial-gradient(circle at var(--x) var(--y), transparent 0%, background 100%);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:scale-\[1\.01\]:hover {
+      scale: 1.01;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:scale-\[1\.1\]:hover {
+      scale: 1.1;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:scale-\[1\.05\]:hover {
+      scale: 1.05;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:rotate-x-\(--x-rotation\):hover {
+      --tw-rotate-x: rotateX(var(--x-rotation));
+      transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:rotate-x-\[var\(--x-rotation\)\]:hover {
+      --tw-rotate-x: rotateX(var(--x-rotation));
+      transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:rotate-y-\(--y-rotation\):hover {
+      --tw-rotate-y: rotateY(var(--y-rotation));
+      transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+    }
   }
 
   @media (hover: hover) {
@@ -1569,6 +1870,31 @@
   }
 }
 
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false
+}
+
 @property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;
@@ -1579,6 +1905,57 @@
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
 }
 
 @property --tw-leading {
@@ -1722,6 +2099,16 @@
 }
 
 @property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-duration {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-ease {
   syntax: "*";
   inherits: false
 }

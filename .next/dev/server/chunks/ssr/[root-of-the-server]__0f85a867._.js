@@ -221,7 +221,7 @@ async function generateMetadata() {
         icons: {
             icon: [
                 {
-                    url: "/osp-logo.svg",
+                    url: "/icon.svg",
                     type: "image/svg+xml"
                 },
                 {
@@ -229,7 +229,7 @@ async function generateMetadata() {
                     sizes: "any"
                 }
             ],
-            apple: "/osp-logo.svg"
+            apple: "/icon.svg"
         }
     };
 }

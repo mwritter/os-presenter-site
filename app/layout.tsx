@@ -27,10 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: settings?.description || "An open source project site",
     icons: {
       icon: [
-        { url: "/osp-logo.svg", type: "image/svg+xml" },
+        { url: "/icon.svg", type: "image/svg+xml" },
         { url: "/favicon.ico", sizes: "any" },
       ],
-      apple: "/osp-logo.svg",
+      apple: "/icon.svg",
     },
   };
 }
